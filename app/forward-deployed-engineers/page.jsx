@@ -7,8 +7,8 @@ import { createPageMetadata } from '../../lib/seo';
 const siteUrl = 'https://www.csharptek.com';
 
 export const metadata = createPageMetadata({
-  title: 'Forward-Deployed Engineers and Developers',
-  description: 'Hire a forward-deployed engineer, an FDE pod, a dedicated React, .NET or full-stack developer, or a small dev team. Fixed monthly packages, inside your team.',
+  title: 'Forward-Deployed Engineers (FDE)',
+  description: 'Forward-deployed engineers who take AI and customer deployments live inside your environment: a fixed FDE Sprint, an embedded FDE or an FDE pod.',
   path: '/forward-deployed-engineers'
 });
 
@@ -24,12 +24,13 @@ const faqs = [
   ['Can you cover an open FDE role while we hire?', 'Yes. Most clients start that way. When your hire joins, the engineer hands over and either rolls off or stays on as extra capacity.'],
   ['Which stacks do your engineers cover?', 'Azure, .NET and C#, React, Node.js and Python, plus AI integrations on Azure OpenAI and other model providers.'],
   ['Which time zones do you work with?', 'US, UK, Europe and Australia. Every engagement has a daily overlap window agreed up front.'],
-  ['Is there a long contract?', 'No. Packages are monthly with a notice period. You can scale up or down.']
+  ['How long is the engagement?', 'The FDE Sprint is a fixed 4–6 week scope. Embedded FDE and FDE Pod are monthly with a 3-month minimum, because an embedded engineer needs a few weeks to learn your product and customers. After that, 30-day notice.'],
+  ['We just need a developer in our sprint. Is that FDE?', 'Not quite. For a React, .NET or full-stack developer who joins your sprint quickly, see our dedicated developers page.']
 ];
 
 export default function FdePage() {
   const schema = {
-    '@context': 'https://schema.org', '@type': 'Service', name: 'Forward-deployed engineers and dedicated developers', serviceType: 'Staff augmentation',
+    '@context': 'https://schema.org', '@type': 'Service', name: 'Forward-deployed engineers', serviceType: 'Forward-deployed engineering',
     provider: { '@type': 'Organization', name: 'Csharptek', url: siteUrl }, url: `${siteUrl}/forward-deployed-engineers`,
     hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Engagement packages', itemListElement: fdePackages.map((p) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: p.name, description: p.summary } })) }
   };
@@ -37,8 +38,8 @@ export default function FdePage() {
     <section className="page-hero"><div className="wrap page-hero-inner">
       <div className="breadcrumb"><Link href="/">Home</Link><span>/</span>Forward-deployed engineers</div>
       <span className="eyebrow">Engineers inside your team</span>
-      <h1>Forward-deployed engineers and dedicated developers, on four fixed packages.</h1>
-      <p>Hiring an FDE or a developer takes months, and customer deployments don’t wait. We place senior engineers inside your team to cover the gap while you hire, or to add capacity after.</p>
+      <h1>Forward-deployed engineers who take your deployments live.</h1>
+      <p>Hiring an FDE takes months, and customer deployments don’t wait. Our senior engineers work inside your environment, or your customer’s, and ship the last mile to production: setup, integrations, data and go-live.</p>
       <div style={{ marginTop: 28, display: 'flex', gap: 12, flexWrap: 'wrap' }}>
         <Link className="button" href="/book-a-call?topic=Forward-deployed%20engineers" data-track="cta">Book a 15-minute call <Icon name="arrow" size={16}/></Link>
         <a className="button button-dark" href="#packages">See the packages</a>
@@ -46,7 +47,7 @@ export default function FdePage() {
     </div></section>
 
     <section className="section" id="packages"><div className="wrap">
-      <div className="section-heading"><span className="eyebrow">Packages</span><h2>Pick the shape of help you need.</h2><p>Every package is monthly, works in your tools and starts with an intro call with the engineer.</p></div>
+      <div className="section-heading"><span className="eyebrow">Packages</span><h2>Pick the shape of help you need.</h2><p>Start with a fixed sprint, or embed an engineer for ongoing customer rollouts. Every package starts with an intro call with the engineer. Need a developer in your sprint instead? See <Link href="/dedicated-developers">dedicated developers</Link>.</p></div>
       <div className="solution-grid fde-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))' }}>
         {fdePackages.map((p) => <div className="solution-card" id={p.id} key={p.key} style={{ minHeight: 0 }}>
           <div className="solution-top"><span className="solution-number">PACKAGE</span><span className="solution-card-icon"><Icon name={p.icon} size={19}/></span></div>
@@ -69,7 +70,7 @@ export default function FdePage() {
       </aside>
     </div></section>
 
-    <Faq items={faqs} title="Questions about FDE and dedicated developers"/>
+    <Faq items={faqs} title="Questions about forward-deployed engineers"/>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }}/>
   </>;
 }

@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic';
 const siteUrl = 'https://www.csharptek.com';
 const staticPaths = [
   '/', '/solutions', '/case-studies', '/industries', '/industries/technology-saas',
-  '/about', '/leadership', '/careers', '/contact', '/blog', '/privacy-policy', '/services/marketplace', '/azure-app-modernization-services', '/capabilities', '/products', '/software-company-ranchi', '/resources/microsoft-365-ai-security-checklist', '/forward-deployed-engineers', '/book-a-call',
+  '/about', '/leadership', '/careers', '/contact', '/blog', '/privacy-policy', '/services/marketplace', '/azure-app-modernization-services', '/capabilities', '/products', '/software-company-ranchi', '/resources/microsoft-365-ai-security-checklist', '/forward-deployed-engineers', '/dedicated-developers', '/book-a-call',
   '/ai-data-risk-check', '/industries/financial-services', '/industries/software-companies', '/industries/manufacturing', '/resources/ai-acceptable-use-policy-template', '/resources/shadow-ai-risk-assessment'
 ];
 
@@ -18,7 +18,8 @@ const pageUpdated = {
   '/solutions/ai-agent-development': '2026-11-18',
   '/solutions/agency-development-partner': '2026-11-20',
   '/solutions/ai-production-engineering': '2026-11-20',
-  '/forward-deployed-engineers': '2026-11-20',
+  '/forward-deployed-engineers': '2026-11-22',
+  '/dedicated-developers': '2026-11-22',
   '/book-a-call': '2026-11-20',
   '/solutions/microsoft-365-security': '2026-11-21',
   '/solutions/private-ai-workspace': '2026-11-21',

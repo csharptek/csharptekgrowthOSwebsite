@@ -27,7 +27,8 @@ const groups = {
         ['/solutions/intelligent-workflow-automation', 'Workflow & Process Automation'],
         ['/azure-app-modernization-services', 'Azure & .NET Modernization'],
         ['/solutions/agency-development-partner', 'Agency & MSP Partner'],
-        ['/forward-deployed-engineers', 'Forward-Deployed Engineers']
+        ['/forward-deployed-engineers', 'Forward-Deployed Engineers'],
+        ['/dedicated-developers', 'Dedicated Developers']
       ]]
     ]
   },

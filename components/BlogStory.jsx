@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import Icon from './Icon';
 import { getPublishedPost, getPublishedPosts } from '../lib/blog';
 import RelatedStories from './RelatedStories';
+import BlogViewBeacon from './BlogViewBeacon';
 import ArticleArtwork, { ArticleCardArtwork } from './ArticleArtwork';
 import { solutions } from '../data/site';
 
@@ -108,7 +109,7 @@ export default async function BlogStory({ params, prefix = '/blog' }) {
   return <>
     <section className="page-hero case-detail-hero"><div className="wrap page-hero-art-inner"><div className="page-hero-inner"><Link href="/blog" className="text-link" style={{color:'#b7deeb',marginBottom:22}}>← Back to insights</Link><span className="eyebrow">{post.category || 'Csharptek insight'}{post.read_time ? ` · ${post.read_time}` : ''}</span><h1>{post.title}</h1><p>{post.excerpt || post.meta_description}</p><div className="detail-meta">{post.published_at && <span>{dateLabel(post.published_at)}</span>}{post.author_name && <span>By {post.author_name}</span>}</div></div>{post.og_image_url && /\/blog-images\//.test(post.og_image_url) ? <figure className="brand-artwork article-cover"><img src={post.og_image_url.replace(/^https:\/\/www\.csharptek\.com/, '')} alt={post.title} style={{width:'100%',height:'100%',objectFit:'cover'}}/></figure> : <ArticleArtwork category={post.category} title={post.title}/>}</div></section>
     <section className="section"><article className="wrap narrow-article">
-      <div className="article-prose">{blocks.map((block, index) => {
+      <BlogViewBeacon slug={slug}/><div className="article-prose">{blocks.map((block, index) => {
         const text = typeof block?.text === 'string' ? block.text : '';
         if (block?.type === 'intro') return <p className="article-intro" key={index}>{inline(text)}</p>;
         if (block?.type === 'h2') return <h2 key={index}>{text}</h2>;
