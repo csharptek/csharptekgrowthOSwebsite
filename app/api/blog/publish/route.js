@@ -115,9 +115,16 @@ export async function POST(request) {
     }
     const existing = await query('SELECT id, published_at FROM blog_posts WHERE slug = $1 LIMIT 1', [slug]);
     if (existing.rows[0]) {
-      const sets = names.map((n, i) => `${n} = ${placeholders[i]}`).filter((s) => !s.startsWith('"published_at"'));
-      params.push(existing.rows[0].id);
-      await query(`UPDATE blog_posts SET ${sets.join(', ')} WHERE id = $${params.length}`, params);
+      // Update keeps the original published date: drop that column and renumber the parameters.
+      const keep = names.map((n, i) => i).filter((i) => names[i] !== '"published_at"');
+      const uParams = [];
+      const sets = keep.map((i) => {
+        const m = placeholders[i].match(/^\$(\d+)(.*)$/);
+        uParams.push(params[Number(m[1]) - 1]);
+        return `${names[i]} = $${uParams.length}${m[2]}`;
+      });
+      uParams.push(existing.rows[0].id);
+      await query(`UPDATE blog_posts SET ${sets.join(', ')} WHERE id = $${uParams.length}`, uParams);
     } else {
       await query(`INSERT INTO blog_posts (${names.join(', ')}) VALUES (${placeholders.join(', ')})`, params);
     }
