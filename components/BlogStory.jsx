@@ -6,6 +6,7 @@ import RelatedStories from './RelatedStories';
 import BlogViewBeacon from './BlogViewBeacon';
 import ArticleArtwork, { ArticleCardArtwork } from './ArticleArtwork';
 import { solutions } from '../data/site';
+import { aiProtectionSolutions } from '../data/aiProtection';
 
 const articleConnections = {
   'ai-medical-scribe-azure-openai': { solution: 'healthcare-ai-automation', cases: ['medical-documentation', 'healthcare-mobile-app'] },
@@ -21,8 +22,35 @@ const articleConnections = {
   'rag-as-a-service-build-buy-or-partner': { solution: 'ai-production-engineering', cases: ['rag-pipeline', 'travel-data-ai'] },
   'azure-openai-on-your-data-vs-custom-rag': { solution: 'ai-production-engineering', cases: ['rag-pipeline', 'travel-data-ai'] },
   'white-label-software-development-checklist-for-agencies': { solution: 'agency-development-partner', cases: ['virilocity', 'landminer'] },
-  'production-ready-ai-checklist': { solution: 'ai-production-engineering', cases: ['payautomation', 'rag-pipeline'] }
+  'production-ready-ai-checklist': { solution: 'ai-production-engineering', cases: ['payautomation', 'rag-pipeline'] },
+  'prevent-employees-pasting-data-into-chatgpt-complete-guide': { solution: 'ai-data-loss-prevention', cases: [] },
+  'stop-employees-pasting-data-into-chatgpt-with-microsoft-365': { solution: 'ai-data-loss-prevention', cases: [] }
 };
+
+function tokens(post) {
+  const set = new Set();
+  if (post.category) set.add(`c:${String(post.category).toLowerCase()}`);
+  (Array.isArray(post.tags) ? post.tags : []).forEach((tag) => { if (typeof tag === 'string') set.add(`t:${tag.toLowerCase()}`); });
+  return set;
+}
+
+/** Related posts by shared category/tags, then nearest in the list, so every post gets inbound links (not just the newest three). */
+function pickRelated(all, current, count = 3) {
+  const index = all.findIndex((item) => item.slug === current.slug);
+  const mine = tokens(current);
+  return all
+    .map((item, i) => {
+      if (item.slug === current.slug) return null;
+      let score = 0;
+      tokens(item).forEach((tok) => { if (mine.has(tok)) score += tok.startsWith('c:') ? 2 : 1; });
+      const distance = index < 0 ? i : Math.abs(i - index);
+      return { item, score, distance };
+    })
+    .filter(Boolean)
+    .sort((a, b) => b.score - a.score || a.distance - b.distance)
+    .slice(0, count)
+    .map((entry) => entry.item);
+}
 
 const articleCtaLabels = {
   'fax-to-ai-healthcare-automation': 'Discuss your automation'
@@ -84,13 +112,13 @@ export default async function BlogStory({ params, prefix = '/blog' }) {
   let related = [];
   try {
     post = await getPublishedPost(slug);
-    if (post) related = (await getPublishedPosts()).filter((item) => item.slug !== slug).slice(0, 3);
+    if (post) related = pickRelated(await getPublishedPosts(), post);
   } catch { notFound(); }
   if (!post) notFound();
   const blocks = bodyBlocks(post);
   const tags = Array.isArray(post.tags) ? post.tags : [];
   const connection = articleConnections[slug];
-  const connectedSolution = connection && solutions.find((item) => item.slug === connection.solution);
+  const connectedSolution = connection && (solutions.find((item) => item.slug === connection.solution) || aiProtectionSolutions.find((item) => item.slug === connection.solution));
   const schema = {
     '@context': 'https://schema.org', '@type': 'Article', headline: post.title,
     description: post.meta_description || post.excerpt || '',
