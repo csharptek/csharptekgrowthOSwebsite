@@ -113,29 +113,35 @@ export const caseStudyDetails = {
 
   'hipaa-medical-scribe-security': {
     published: true,
+    seo: {
+      title: 'HIPAA AI Medical Scribe: Purview Case Study',
+      description: 'How we secured a US AI medical scribe app (2,000+ users) for HIPAA on Azure with Microsoft Purview sensitivity labels, DLP, retention, audit and Microsoft Defender.',
+      keywords: ['HIPAA compliance', 'Microsoft Purview', 'Microsoft Purview HIPAA', 'AI medical scribe', 'PHI protection', 'sensitivity labels', 'data loss prevention', 'DLP for healthcare', 'Microsoft Defender', 'Azure healthcare', 'Compliance Manager HIPAA', 'healthcare data security']
+    },
     facts: [
       { label: 'Product', value: 'US AI medical scribe app' },
       { label: 'Users', value: '2,000+ clinicians and staff' },
       { label: 'Security', value: 'Microsoft Purview and Defender, mapped to HIPAA' }
     ],
     challenge: [
-      'An AI medical scribe listens to patient visits and drafts the clinical note. Every audio file, transcript and note it handles is protected health information (PHI).',
+      'An [AI medical scribe](/solutions/healthcare-ai-automation) listens to patient visits and drafts the clinical note. Every audio file, transcript and note it handles is protected health information (PHI) under the [HIPAA Security Rule](https://www.hhs.gov/hipaa/for-professionals/security/index.html).',
       'The product had to grow to thousands of users while keeping PHI protected, traceable and aligned with HIPAA from day one, rather than adding security after launch.'
     ],
     built: [
-      'Csharptek built the scribe application from scratch on Microsoft Azure and designed security and compliance into the architecture from the first sprint.',
-      'Microsoft Purview and Microsoft Defender were implemented across the platform, with each control mapped to a HIPAA safeguard.'
+      'Csharptek built the scribe application from scratch on [Microsoft Azure](/capabilities/azure) and designed [HIPAA compliance](/industries/healthcare) into the architecture from the first sprint.',
+      '[Microsoft Purview](https://learn.microsoft.com/purview/purview) and [Microsoft Defender](https://learn.microsoft.com/azure/defender-for-cloud/defender-for-cloud-introduction) were implemented across the platform, with each control mapped to a HIPAA safeguard. This is the same [Microsoft 365 security and data protection](/solutions/microsoft-365-security) approach we bring to healthcare tenants.'
     ],
     architecture: [
       { title: 'Azure platform', text: 'The application, AI processing and data stores run on Microsoft Azure, built from scratch for this product.' },
-      { title: 'Data protection', text: 'Microsoft Purview classifies PHI and applies sensitivity labels, data loss prevention, retention and audit.' },
+      { title: 'PHI data protection', text: 'Microsoft Purview classifies PHI and applies sensitivity labels, data loss prevention (DLP), retention and audit.' },
       { title: 'Threat protection', text: 'Microsoft Defender provides threat protection and continuous security posture monitoring across the workloads.' },
       { title: 'HIPAA mapping', text: 'Controls are mapped to HIPAA safeguards for access control, audit, integrity and transmission security.' }
     ],
     engineering: [
-      'Treating every recording, transcript and note as PHI from the moment it is created.',
-      'Protection that follows the data through labels, rather than depending on where a file sits.',
-      'An audit trail that shows who accessed what and when, ready for compliance reviews.',
+      'Treating every recording, transcript and note as PHI from the moment it is created, using [Purview sensitive information types](https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about).',
+      'Protection that follows the data through [sensitivity labels](https://learn.microsoft.com/purview/sensitivity-labels), rather than depending on where a file sits.',
+      '[Data loss prevention policies](https://learn.microsoft.com/purview/dlp-learn-about-dlp) that stop PHI leaving through the wrong channel, including [AI tools](/solutions/ai-data-loss-prevention).',
+      'An audit trail that shows who accessed what and when, ready for compliance reviews and the [Compliance Manager](https://learn.microsoft.com/purview/compliance-manager) HIPAA/HITECH assessment.',
       'Policies applied by data type, so protection scales with the user base without re-architecture.'
     ],
     integrations: ['Microsoft Azure', 'Microsoft Purview', 'Microsoft Defender', 'EHR copy-and-paste workflow'],
@@ -144,6 +150,16 @@ export const caseStudyDetails = {
       'PHI protected across the platform with Microsoft-native controls.',
       'Audit evidence in place for HIPAA compliance reviews.',
       'Security and compliance that scale with growth instead of being rebuilt.'
+    ],
+    links: [
+      { href: '/solutions/microsoft-365-security', text: 'Microsoft 365 security and data protection' },
+      { href: '/solutions/ai-data-loss-prevention', text: 'Stop PHI leaking into ChatGPT and AI tools' },
+      { href: '/ai-data-risk-check', text: 'AI Data Risk Check for your tenant' },
+      { href: '/industries/healthcare', text: 'Healthcare technology and compliance' },
+      { href: '/case-studies/medical-documentation', text: 'Case study: AI-assisted clinical documentation' },
+      { href: '/blog/hipaa-compliant-ai-healthcare-startups', text: 'Blog: HIPAA-compliant AI for healthcare startups' },
+      { href: '/blog/ai-medical-scribe-azure-openai', text: 'Blog: Building an AI medical scribe on Azure OpenAI' },
+      { href: '/book-a-call', text: 'Book a HIPAA Purview consultation' }
     ],
     technology: ['Microsoft Azure', 'Microsoft Purview', 'Sensitivity labels', 'Data loss prevention', 'Retention policies', 'Audit', 'Microsoft Defender', 'AI/ML', 'Speech transcription']
   },

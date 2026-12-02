@@ -8,9 +8,9 @@ import ArticleArtwork, { ArticleCardArtwork } from './ArticleArtwork';
 import { solutions } from '../data/site';
 
 const articleConnections = {
-  'ai-medical-scribe-azure-openai': { solution: 'healthcare-ai-automation', cases: ['medical-documentation', 'healthcare-mobile-app'] },
+  'ai-medical-scribe-azure-openai': { solution: 'healthcare-ai-automation', cases: ['hipaa-medical-scribe-security', 'medical-documentation', 'healthcare-mobile-app'] },
   'vibe-coding-mvp-development': { solution: 'ai-product-engineering', cases: ['image-to-video', 'virilocity'] },
-  'hipaa-compliant-ai-healthcare-startups': { solution: 'healthcare-ai-automation', cases: ['medical-documentation', 'healthcare-mobile-app'] },
+  'hipaa-compliant-ai-healthcare-startups': { solution: 'healthcare-ai-automation', cases: ['hipaa-medical-scribe-security', 'medical-documentation', 'healthcare-mobile-app'] },
   'ai-voice-agents-vs-call-centres': { solution: 'intelligent-workflow-automation', cases: ['woundmedix'] },
   'how-rag-pipelines-work': { solution: 'ai-production-engineering', cases: ['rag-pipeline', 'travel-data-ai'] },
   'building-bilingual-ai-middle-east': { solution: 'ai-production-engineering', cases: ['travel-data-ai'] },
