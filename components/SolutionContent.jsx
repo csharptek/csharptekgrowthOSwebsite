@@ -64,6 +64,6 @@ export default function SolutionContent({ solution, capabilities = [], includeFa
       </div>
     </section>
 
-    {includeFaq && <Faq items={faqs} title={`Questions about ${solution.title.toLowerCase()}`}/>}
+    {includeFaq && <Faq items={faqs} title={`Questions about ${solution.title}`}/>}
   </>;
 }
