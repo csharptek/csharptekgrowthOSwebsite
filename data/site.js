@@ -171,12 +171,29 @@ export const solutions = [
     proof: ['Azure OpenAI and RAG engineering', 'Microsoft 365 and Entra ID administration', 'Azure architecture and identity'],
     icon: 'spark',
     unlisted: true
+  },
+  {
+    slug: 'purview-hipaa',
+    h1: 'Microsoft Purview for HIPAA: find, label and protect patient data in Microsoft 365.',
+    supporting: 'We assess your tenant against the Compliance Manager HIPAA/HITECH assessment, then design and roll out Purview sensitivity labels, data loss prevention, retention and audit so PHI stays controlled and you have the evidence to prove it. We sign a Business Associate Agreement (BAA).',
+    cta: 'Book a HIPAA Purview Readiness Assessment',
+    ctaHref: '/contact?initiative=Microsoft%20Purview%20for%20HIPAA',
+    number: '12',
+    eyebrow: 'Microsoft Purview · HIPAA compliance',
+    title: 'Microsoft Purview for HIPAA',
+    short: 'PHI discovery, sensitivity labels, DLP, retention and audit in Microsoft 365, mapped to HIPAA safeguards.',
+    description: 'Microsoft Purview HIPAA implementation for healthcare organizations: PHI discovery, sensitivity labels, DLP, retention, audit and Compliance Manager HIPAA assessment in Microsoft 365, with Defender and a signed BAA.',
+    buyer: 'For IT directors, compliance and privacy officers, and CTOs at US clinics, hospitals, behavioral health and home health providers, medical billing companies and health-tech business associates on Microsoft 365.',
+    capabilities: ['HIPAA Purview Readiness Assessment', 'PHI discovery and classification', 'Sensitivity labels and auto-labeling for PHI', 'Purview DLP for email, SharePoint, OneDrive, Teams and endpoints', 'Retention, audit and Compliance Manager evidence'],
+    proof: ['US AI medical scribe app secured with Purview and Defender (2,000+ users)', 'Microsoft 365, Entra ID and Intune administration', 'Azure architecture for healthcare products'],
+    icon: 'grid',
+    unlisted: true
   }
   ,...aiProtectionSolutions
 ];
 
 export const caseStudies = [
-  { slug: 'hipaa-medical-scribe-security', name: 'HIPAA-secured AI medical scribe', label: 'Healthcare · Microsoft Purview', title: 'Securing a US AI medical scribe app for HIPAA with Purview and Defender.', summary: 'An AI medical scribe used by 2,000+ users, built on Azure with Microsoft Purview and Defender protecting every recording, transcript and note.', solution: 'microsoft-365-security', status: 'review' },
+  { slug: 'hipaa-medical-scribe-security', name: 'HIPAA-secured AI medical scribe', label: 'Healthcare · Microsoft Purview', title: 'Securing a US AI medical scribe app for HIPAA with Purview and Defender.', summary: 'An AI medical scribe used by 2,000+ users, built on Azure with Microsoft Purview and Defender protecting every recording, transcript and note.', solution: 'purview-hipaa', status: 'review' },
   { slug: 'payautomation', name: 'Revenue automation platform', label: 'AI production · Marketplace', title: 'A multi-agent platform built around the revenue workflow.', summary: 'A modular SaaS platform connecting deal intelligence, CRM workflows and Microsoft Marketplace commerce.', solution: 'ai-production-engineering', status: 'review' },
   { slug: 'virilocity', name: 'Marketing autopilot', label: 'AI product · Workflow automation', title: 'AI-assisted marketing with people still in control.', summary: 'A multi-tenant product combining research, content workflows, integrations and a human approval console.', solution: 'ai-product-engineering', status: 'review' },
   { slug: 'woundmedix', name: 'Healthcare operations', label: 'Healthcare · Automation', title: 'Connecting intake, referral dispatch and workforce workflows.', summary: 'An operations system spanning phone intake, structured routing and connected hiring workflows.', solution: 'healthcare-ai-automation', status: 'review' },
@@ -216,6 +233,7 @@ export const solutionCases = {
   'msp-white-label-partner': ['virilocity', 'payautomation', 'dotnet-azure-modernization'],
   'microsoft-365-security': ['hipaa-medical-scribe-security', 'dotnet-azure-modernization', 'payautomation'],
   'ai-data-loss-prevention': ['hipaa-medical-scribe-security'],
+  'purview-hipaa': ['hipaa-medical-scribe-security', 'medical-documentation', 'healthcare-mobile-app'],
   'private-ai-workspace': ['rag-pipeline', 'payautomation', 'dotnet-azure-modernization']
 };
 

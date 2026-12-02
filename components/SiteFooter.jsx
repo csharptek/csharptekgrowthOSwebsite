@@ -6,6 +6,7 @@ const footerSolutions = [
   ['AI data leak prevention', '/solutions/ai-data-loss-prevention'],
   ['AI governance', '/solutions/ai-governance'],
   ['Microsoft 365 security', '/solutions/microsoft-365-security'],
+  ['Microsoft Purview for HIPAA', '/solutions/purview-hipaa'],
   ['Production AI & RAG', '/solutions/ai-production-engineering'],
   ['AI agent development', '/solutions/ai-agent-development'],
   ['Azure & .NET modernization', '/azure-app-modernization-services'],

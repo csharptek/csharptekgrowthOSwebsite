@@ -129,7 +129,7 @@ export const caseStudyDetails = {
     ],
     built: [
       'Csharptek built the scribe application from scratch on [Microsoft Azure](/capabilities/azure) and designed [HIPAA compliance](/industries/healthcare) into the architecture from the first sprint.',
-      '[Microsoft Purview](https://learn.microsoft.com/purview/purview) and [Microsoft Defender](https://learn.microsoft.com/azure/defender-for-cloud/defender-for-cloud-introduction) were implemented across the platform, with each control mapped to a HIPAA safeguard. This is the same [Microsoft 365 security and data protection](/solutions/microsoft-365-security) approach we bring to healthcare tenants.'
+      '[Microsoft Purview](https://learn.microsoft.com/purview/purview) and [Microsoft Defender](https://learn.microsoft.com/azure/defender-for-cloud/defender-for-cloud-introduction) were implemented across the platform, with each control mapped to a HIPAA safeguard. This is the same [Microsoft Purview for HIPAA](/solutions/purview-hipaa) approach we bring to healthcare organizations on Microsoft 365.'
     ],
     architecture: [
       { title: 'Azure platform', text: 'The application, AI processing and data stores run on Microsoft Azure, built from scratch for this product.' },
@@ -152,6 +152,7 @@ export const caseStudyDetails = {
       'Security and compliance that scale with growth instead of being rebuilt.'
     ],
     links: [
+      { href: '/solutions/purview-hipaa', text: 'Microsoft Purview for HIPAA: readiness assessment and implementation' },
       { href: '/solutions/microsoft-365-security', text: 'Microsoft 365 security and data protection' },
       { href: '/solutions/ai-data-loss-prevention', text: 'Stop PHI leaking into ChatGPT and AI tools' },
       { href: '/ai-data-risk-check', text: 'AI Data Risk Check for your tenant' },

@@ -1,6 +1,15 @@
 import { aiProtectionContent } from './aiProtection';
 
 export const solutionContent = {
+  'purview-hipaa': {
+    fit: 'Patient data in a healthcare organization rarely stays in the EHR. Intake forms, referral letters, lab results, billing exports and screenshots end up in Outlook, SharePoint, OneDrive and Teams, often shared far wider than anyone intended. HIPAA asks you to control and audit that PHI wherever it sits. Microsoft Purview is already part of most Microsoft 365 plans; the work is designing the labels and policies, rolling them out without disrupting clinical staff, and keeping the evidence.',
+    workstreams: [
+      ['Readiness assessment', 'Two weeks: Compliance Manager HIPAA/HITECH baseline, PHI discovery across Microsoft 365, oversharing and audit review, and a gap report with a rollout roadmap.'],
+      ['Design and pilot', 'A PHI label taxonomy, auto-labeling and DLP policies designed with your compliance team, run in simulation and tuned on a pilot group before enforcement.'],
+      ['Rollout and managed compliance', 'Staged enforcement across email, SharePoint, OneDrive, Teams and devices, retention and audit settings, documentation, admin handover and optional monthly tuning.']
+    ],
+    faqs: [['See the FAQ below', 'See the detailed answers on this page.']]
+  },
   'microsoft-365-security': {
     fit: 'Many companies pay for Microsoft 365 Business Premium or E3/E5 but run with most security features switched off: no Conditional Access, laptops without device management, Defender not onboarded and no data loss rules. At the same time staff paste customer data and contracts into ChatGPT and other public AI tools. A security check shows what is missing; the fixes use the licences you already have.',
     workstreams: [

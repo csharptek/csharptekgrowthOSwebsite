@@ -82,6 +82,10 @@ artworkBySlug['microsoft-365-security'] = {
   src: '/images/brand/service-platform-systems.png',
   alt: 'Connected platform systems protected by layered access and device checkpoints.'
 };
+artworkBySlug['purview-hipaa'] = {
+  src: '/images/brand/case-medical-documentation.png',
+  alt: 'Patient documentation protected by labels and access checkpoints in Microsoft 365.'
+};
 artworkBySlug['private-ai-workspace'] = {
   src: '/images/brand/solution-ai-production.png',
   alt: 'Private AI modules connected inside a secured cloud boundary.'

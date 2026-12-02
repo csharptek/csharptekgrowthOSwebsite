@@ -760,3 +760,85 @@ solutionExtra['private-ai-workspace'] = {
 };
 
 Object.assign(solutionExtra, aiProtectionExtra);
+
+solutionExtra['purview-hipaa'] = {
+  seoTitle: 'Microsoft Purview HIPAA Implementation',
+  seoDescription: 'Microsoft Purview for HIPAA: PHI discovery, sensitivity labels, DLP, retention, audit and Compliance Manager HIPAA assessment in Microsoft 365. BAA signed.',
+  sections: [
+    {
+      eyebrow: 'The problem',
+      title: 'Your PHI is already outside the EHR.',
+      intro: 'Most healthcare tenants we look at have the same gaps, even with Microsoft 365 E3, E5 or Business Premium licences in place.',
+      items: [
+        ['Unlabeled PHI', 'Patient files sit in SharePoint, OneDrive and mailboxes with no sensitivity label, so nothing controls who opens or forwards them.'],
+        ['Overshared sites', 'Folders shared with "Everyone" or external guests years ago still hold referrals, results and billing exports.'],
+        ['DLP stuck in test mode', 'Data loss prevention policies were created once, left in simulation and never enforced.'],
+        ['Short audit trail', 'Audit logs are not retained long enough to answer "who accessed this record?" during an investigation.'],
+        ['No retention plan', 'Records are kept forever or deleted at random instead of following a documented retention schedule.'],
+        ['Compliance Manager never opened', 'The HIPAA/HITECH assessment built into Microsoft 365 has never been added, so nobody knows the score.']
+      ]
+    },
+    {
+      eyebrow: 'What we implement',
+      title: 'Purview controls mapped to HIPAA safeguards.',
+      intro: 'Every control is tied to a HIPAA Security Rule safeguard, so the result is evidence you can show an auditor, not just settings.',
+      items: [
+        ['PHI discovery', 'Sensitive information types and trainable classifiers find PHI such as patient identifiers, medical record numbers and insurance details across Microsoft 365.'],
+        ['Sensitivity labels', 'A simple label taxonomy, such as Confidential-PHI, with encryption, access limits and visual markings that travel with the file.'],
+        ['Auto-labeling', 'Policies that label PHI automatically, tuned in simulation first to keep false positives low.'],
+        ['Data loss prevention', 'Purview DLP that warns or blocks when PHI is emailed out, shared externally, copied to USB or pasted into AI tools.'],
+        ['Retention and records', 'Retention policies and labels that keep records for the period you require, then dispose of them on schedule.'],
+        ['Audit and evidence', 'Audit logging and retention, alert policies and Compliance Manager improvement actions completed and documented.']
+      ],
+      link: ['/case-studies/hipaa-medical-scribe-security', 'Case study: how we secured a US AI medical scribe app with Purview and Defender']
+    },
+    {
+      eyebrow: 'How an engagement runs',
+      title: 'Assessment, pilot, rollout. About ten weeks end to end.',
+      intro: 'We work alongside your IT and compliance teams and roll out in stages, so clinicians are never locked out of the records they need.',
+      items: [
+        ['Weeks 1-2: Assess', 'Compliance Manager HIPAA/HITECH baseline, PHI discovery, sharing and audit review, and a prioritised gap report.'],
+        ['Week 3: Design', 'Label taxonomy, DLP rules for PHI and a retention schedule, agreed with your compliance and privacy officers.'],
+        ['Weeks 4-6: Pilot', 'Auto-labeling and DLP in simulation mode, tuning on a pilot group, user guidance prepared.'],
+        ['Weeks 7-10: Roll out', 'Staged enforcement across Exchange, SharePoint, OneDrive, Teams and devices, with alerts and audit in place.'],
+        ['Handover', 'Runbooks, a policy matrix, admin knowledge transfer and an end-user guide.'],
+        ['Monthly (optional)', 'DLP tuning, new-site labeling, Compliance Manager score upkeep and monitoring of AI tools such as Copilot.']
+      ]
+    },
+    {
+      eyebrow: 'Working in your tenant',
+      title: 'Built for healthcare trust requirements.',
+      intro: 'Healthcare buyers rightly ask how a partner handles access to a tenant that holds PHI. This is how we work.',
+      items: [
+        ['BAA signed', 'We sign a Business Associate Agreement before work starts, and we have done so with other healthcare customers.'],
+        ['Least-privilege access', 'Read-only roles for the assessment, scoped admin roles for configuration, removed when the work is complete.'],
+        ['Configuration, not records', 'Purview work configures policies and labels. We do not need to open patient records to do it.'],
+        ['US-hours availability', 'Calls and workshops scheduled in your time zone, with written updates after each stage.']
+      ]
+    }
+  ],
+  checklist: {
+    title: 'HIPAA Microsoft 365 quick check',
+    intro: 'If you cannot answer yes to most of these, PHI in your tenant needs attention.',
+    items: [
+      'The Compliance Manager HIPAA/HITECH assessment has been added and reviewed',
+      'You know which SharePoint sites and mailboxes hold PHI',
+      'PHI carries a sensitivity label, applied automatically where possible',
+      'DLP policies for PHI are enforced, not left in test mode',
+      'External sharing of PHI is blocked or reviewed',
+      'Audit logs are retained long enough for an investigation',
+      'Retention policies follow a documented records schedule',
+      'Copilot and other AI tools are covered by your PHI policies'
+    ]
+  },
+  faqs: [
+    ['What is Microsoft Purview used for in HIPAA compliance?', 'Purview finds PHI across Microsoft 365, labels it, prevents it leaving through email, sharing or devices, keeps it for the required period and records who accessed it. Those controls support the HIPAA Security Rule safeguards for access control, audit, integrity and transmission security.'],
+    ['Does Microsoft Purview make us HIPAA compliant?', 'No tool does that on its own. HIPAA compliance also needs a Business Associate Agreement with Microsoft, policies, training and risk analysis. Purview provides many of the technical safeguards and the evidence for them.'],
+    ['What is the Compliance Manager HIPAA/HITECH assessment?', 'A built-in assessment template in Microsoft Purview Compliance Manager that maps HIPAA and HITECH requirements to improvement actions in Microsoft 365 and gives you a score. We use it as the baseline for the readiness assessment.'],
+    ['Will you sign a BAA?', 'Yes. We sign a Business Associate Agreement before starting work in any tenant that holds PHI.'],
+    ['Which Microsoft 365 licences do we need?', 'Business Premium and E3 include core sensitivity labels and DLP for email and files. Auto-labeling, endpoint DLP and longer audit retention generally need E5 or the E5 Compliance add-on. The assessment shows what your current licences cover; check current Microsoft pricing for add-ons.'],
+    ['How long does a Purview HIPAA implementation take?', 'Typically about ten weeks: two for assessment, one for design, three for the pilot and four for staged rollout, depending on the size of the tenant.'],
+    ['Will labels and DLP disrupt clinical staff?', 'Policies run in simulation first, then go to a pilot group, then roll out in stages with clear user guidance, so people are not blocked from records they need.'],
+    ['Is the HIPAA Security Rule changing?', 'HHS has proposed an update to the Security Rule, but it is not final, and the current rule remains in force. The controls we implement address today\'s requirements and the direction of the proposed changes.']
+  ]
+};

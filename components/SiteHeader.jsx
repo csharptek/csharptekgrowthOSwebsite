@@ -16,6 +16,7 @@ const groups = {
         ['/solutions/shadow-ai-discovery', 'Shadow AI Discovery'],
         ['/solutions/ai-governance', 'AI Governance'],
         ['/solutions/microsoft-365-security', 'Microsoft 365 Security'],
+        ['/solutions/purview-hipaa', 'Microsoft Purview for HIPAA'],
         ['/solutions/private-ai-workspace', 'Private AI Workspace'],
         ['/ai-data-risk-check', 'AI Data Risk Check']
       ]],
