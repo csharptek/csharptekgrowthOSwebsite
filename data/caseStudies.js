@@ -111,6 +111,43 @@ export const caseStudyDetails = {
     technology: ['Twilio', 'Vapi', 'Gemini', 'Node.js', 'Railway', 'Mailgun', 'PostgreSQL', 'Make.com', 'Google Sheets', 'HubSpot', 'Slack', 'Gmail', 'Zoom', 'Google Calendar', 'Zoho Sign', 'Google Drive']
   },
 
+  'hipaa-medical-scribe-security': {
+    published: true,
+    facts: [
+      { label: 'Product', value: 'US AI medical scribe app' },
+      { label: 'Users', value: '2,000+ clinicians and staff' },
+      { label: 'Security', value: 'Microsoft Purview and Defender, mapped to HIPAA' }
+    ],
+    challenge: [
+      'An AI medical scribe listens to patient visits and drafts the clinical note. Every audio file, transcript and note it handles is protected health information (PHI).',
+      'The product had to grow to thousands of users while keeping PHI protected, traceable and aligned with HIPAA from day one, rather than adding security after launch.'
+    ],
+    built: [
+      'Csharptek built the scribe application from scratch on Microsoft Azure and designed security and compliance into the architecture from the first sprint.',
+      'Microsoft Purview and Microsoft Defender were implemented across the platform, with each control mapped to a HIPAA safeguard.'
+    ],
+    architecture: [
+      { title: 'Azure platform', text: 'The application, AI processing and data stores run on Microsoft Azure, built from scratch for this product.' },
+      { title: 'Data protection', text: 'Microsoft Purview classifies PHI and applies sensitivity labels, data loss prevention, retention and audit.' },
+      { title: 'Threat protection', text: 'Microsoft Defender provides threat protection and continuous security posture monitoring across the workloads.' },
+      { title: 'HIPAA mapping', text: 'Controls are mapped to HIPAA safeguards for access control, audit, integrity and transmission security.' }
+    ],
+    engineering: [
+      'Treating every recording, transcript and note as PHI from the moment it is created.',
+      'Protection that follows the data through labels, rather than depending on where a file sits.',
+      'An audit trail that shows who accessed what and when, ready for compliance reviews.',
+      'Policies applied by data type, so protection scales with the user base without re-architecture.'
+    ],
+    integrations: ['Microsoft Azure', 'Microsoft Purview', 'Microsoft Defender', 'EHR copy-and-paste workflow'],
+    results: [
+      'Live in the United States and used by 2,000+ users.',
+      'PHI protected across the platform with Microsoft-native controls.',
+      'Audit evidence in place for HIPAA compliance reviews.',
+      'Security and compliance that scale with growth instead of being rebuilt.'
+    ],
+    technology: ['Microsoft Azure', 'Microsoft Purview', 'Sensitivity labels', 'Data loss prevention', 'Retention policies', 'Audit', 'Microsoft Defender', 'AI/ML', 'Speech transcription']
+  },
+
   'medical-documentation': {
     published: true,
     facts: [

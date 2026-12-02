@@ -176,6 +176,7 @@ export const solutions = [
 ];
 
 export const caseStudies = [
+  { slug: 'hipaa-medical-scribe-security', name: 'HIPAA-secured AI medical scribe', label: 'Healthcare · Microsoft Purview', title: 'Securing a US AI medical scribe app for HIPAA with Purview and Defender.', summary: 'An AI medical scribe used by 2,000+ users, built on Azure with Microsoft Purview and Defender protecting every recording, transcript and note.', solution: 'microsoft-365-security', status: 'review' },
   { slug: 'payautomation', name: 'Revenue automation platform', label: 'AI production · Marketplace', title: 'A multi-agent platform built around the revenue workflow.', summary: 'A modular SaaS platform connecting deal intelligence, CRM workflows and Microsoft Marketplace commerce.', solution: 'ai-production-engineering', status: 'review' },
   { slug: 'virilocity', name: 'Marketing autopilot', label: 'AI product · Workflow automation', title: 'AI-assisted marketing with people still in control.', summary: 'A multi-tenant product combining research, content workflows, integrations and a human approval console.', solution: 'ai-product-engineering', status: 'review' },
   { slug: 'woundmedix', name: 'Healthcare operations', label: 'Healthcare · Automation', title: 'Connecting intake, referral dispatch and workforce workflows.', summary: 'An operations system spanning phone intake, structured routing and connected hiring workflows.', solution: 'healthcare-ai-automation', status: 'review' },
@@ -205,7 +206,7 @@ export const solutionCases = {
   'ai-product-engineering': ['virilocity', 'image-to-video', 'connected-wellness-product'],
   'intelligent-workflow-automation': ['woundmedix', 'clinical-workforce-platform', 'virilocity'],
   'application-cloud-modernization': ['dotnet-azure-modernization', 'travel-data-ai', 'payautomation'],
-  'healthcare-ai-automation': ['medical-documentation', 'healthcare-mobile-app', 'woundmedix'],
+  'healthcare-ai-automation': ['hipaa-medical-scribe-security', 'medical-documentation', 'healthcare-mobile-app'],
   'microsoft-marketplace-engineering': ['payautomation', 'landminer', 'virilocity'],
   'agency-development-partner': ['virilocity', 'landminer', 'image-to-video'],
   'ai-agent-development': ['payautomation', 'virilocity', 'rag-pipeline'],
@@ -213,7 +214,8 @@ export const solutionCases = {
   'microsoft-365-copilot-readiness': ['dotnet-azure-modernization', 'payautomation', 'rag-pipeline'],
   'ai-agent-governance': ['payautomation', 'rag-pipeline', 'dotnet-azure-modernization'],
   'msp-white-label-partner': ['virilocity', 'payautomation', 'dotnet-azure-modernization'],
-  'microsoft-365-security': ['dotnet-azure-modernization', 'payautomation', 'rag-pipeline'],
+  'microsoft-365-security': ['hipaa-medical-scribe-security', 'dotnet-azure-modernization', 'payautomation'],
+  'ai-data-loss-prevention': ['hipaa-medical-scribe-security'],
   'private-ai-workspace': ['rag-pipeline', 'payautomation', 'dotnet-azure-modernization']
 };
 
