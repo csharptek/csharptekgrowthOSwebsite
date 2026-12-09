@@ -19,9 +19,28 @@ function trackRef(pathname) {
     const saved = JSON.parse(localStorage.getItem(REF_KEY) || 'null');
     if (!saved?.code) return;
     if (Date.now() - Number(saved.at || 0) > REF_DAYS * 86400000) { localStorage.removeItem(REF_KEY); return; }
-    const payload = JSON.stringify({ r: saved.code, path: pathname, referrer: document.referrer || '' });
-    if (navigator.sendBeacon) navigator.sendBeacon('/api/track', new Blob([payload], { type: 'application/json' }));
-    else fetch('/api/track', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(() => {});
+    const send = (ev) => {
+      let tz = '';
+      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch {}
+      const payload = JSON.stringify({
+        r: saved.code, path: pathname, referrer: document.referrer || '', ev,
+        tz, lang: navigator.language || '', sw: window.screen?.width || 0, sh: window.screen?.height || 0, wd: navigator.webdriver === true
+      });
+      if (navigator.sendBeacon) navigator.sendBeacon('/api/track', new Blob([payload], { type: 'application/json' }));
+      else fetch('/api/track', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(() => {});
+    };
+    send('view');
+    // First real interaction on this page = strong human signal (mail scanners don't scroll or tap).
+    const events = ['scroll', 'pointerdown', 'keydown', 'touchstart'];
+    const onEngage = () => {
+      events.forEach((n) => window.removeEventListener(n, onEngage, true));
+      send('engaged');
+    };
+    const timer = setTimeout(() => events.forEach((n) => window.addEventListener(n, onEngage, { capture: true, passive: true, once: true })), 800);
+    return () => {
+      clearTimeout(timer);
+      events.forEach((n) => window.removeEventListener(n, onEngage, true));
+    };
   } catch {}
 }
 
@@ -40,11 +59,12 @@ export default function Tracking() {
       for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']) if (q.get(k)) utm[k] = q.get(k).slice(0, 100);
       if (Object.keys(utm).length && !sessionStorage.getItem('ct_utm')) sessionStorage.setItem('ct_utm', JSON.stringify({ ...utm, landing: pathname }));
     } catch {}
-    trackRef(pathname);
+    const stopRef = trackRef(pathname);
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ event: 'page_view', page_path: pathname, page_location: window.location.href, page_title: document.title });
     if (pathname.startsWith('/solutions/') || pathname === '/services/marketplace' || pathname === '/azure-app-modernization-services') window.dataLayer.push({ event: 'solution_page_engagement', page_path: pathname });
     if (pathname.startsWith('/case-studies/')) window.dataLayer.push({ event: 'case_study_engagement', page_path: pathname });
+    return () => { if (typeof stopRef === 'function') stopRef(); };
   }, [pathname]);
 
   useEffect(() => {

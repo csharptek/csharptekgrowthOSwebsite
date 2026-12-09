@@ -21,13 +21,19 @@ export async function POST(request) {
   const url = trackUrl();
   if (!url) return new NextResponse(null, { status: 204 });
   const ua = clean(request.headers.get('user-agent') || '', 300);
+  const ip = clean((request.headers.get('x-forwarded-for') || '').split(',')[0] || request.headers.get('x-real-ip') || '', 64);
   if (/bot|crawler|spider|preview|scanner|safelinks|proofpoint|mimecast|barracuda/i.test(ua)) return new NextResponse(null, { status: 204 });
   try {
     const headers = { 'Content-Type': 'application/json' };
     if (process.env.TEKGROWTH_LEAD_WEBHOOK_SECRET) headers.Authorization = `Bearer ${process.env.TEKGROWTH_LEAD_WEBHOOK_SECRET}`;
     await fetch(url, {
       method: 'POST', headers, cache: 'no-store', signal: AbortSignal.timeout(5000),
-      body: JSON.stringify({ r, path: clean(body?.path, 300) || '/', referrer: clean(body?.referrer, 300), ua })
+      body: JSON.stringify({
+        r, path: clean(body?.path, 300) || '/', referrer: clean(body?.referrer, 300), ua, ip,
+        ev: body?.ev === 'engaged' ? 'engaged' : 'view',
+        tz: clean(body?.tz, 64), lang: clean(body?.lang, 32),
+        sw: Number(body?.sw) || 0, sh: Number(body?.sh) || 0, wd: body?.wd === true
+      })
     });
   } catch (error) {
     console.error('TekGrowth track failed:', error.message);
