@@ -21,7 +21,11 @@ export async function POST(request) {
   const url = trackUrl();
   if (!url) return new NextResponse(null, { status: 204 });
   const ua = clean(request.headers.get('user-agent') || '', 300);
-  const ip = clean((request.headers.get('x-forwarded-for') || '').split(',')[0] || request.headers.get('x-real-ip') || '', 64);
+  // Behind Cloudflare: cf-connecting-ip is the visitor's own IP. x-forwarded-for can carry a Cloudflare edge address,
+  // which made real visitors look like "Cloudflare network" in another city (10 Dec 2026).
+  const ip = clean(
+    request.headers.get('cf-connecting-ip') || request.headers.get('true-client-ip') ||
+    (request.headers.get('x-forwarded-for') || '').split(',')[0] || request.headers.get('x-real-ip') || '', 64);
   if (/bot|crawler|spider|preview|scanner|safelinks|proofpoint|mimecast|barracuda/i.test(ua)) return new NextResponse(null, { status: 204 });
   try {
     const headers = { 'Content-Type': 'application/json' };
