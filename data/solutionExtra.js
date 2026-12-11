@@ -127,7 +127,7 @@ export const solutionExtra = {
     ]
   },
   'application-cloud-modernization': {
-    seoTitle: 'Azure App Development and .NET Modernization',
+    seoTitle: 'Azure App Modernization Services: .NET and App Development',
     seoDescription: 'Azure app development and modernization: App Service, Functions, AKS, .NET Framework upgrades, Azure SQL and CI/CD, delivered in low-risk stages.',
     sections: [
       {

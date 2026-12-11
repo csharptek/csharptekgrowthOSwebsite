@@ -4,7 +4,7 @@ import Faq from '../../components/Faq';
 import { createPageMetadata } from '../../lib/seo';
 
 export const metadata = createPageMetadata({
-  title: 'Software Company in Ranchi: Azure, AI and .NET',
+  title: 'IT and Software Company in Ranchi: Azure, AI, .NET',
   description: 'Csharptek is a software and IT company in Ranchi, Jharkhand. Microsoft Solutions Partner building AI, Azure, .NET, web and mobile software for clients worldwide.',
   path: '/software-company-ranchi'
 });
