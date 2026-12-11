@@ -10,6 +10,10 @@ const cta = (text, href) => ({ type: 'cta', text, href });
 const author = { author_name: 'Csharptek Engineering', author_role: 'AI and Azure engineering team' };
 
 export const blogPosts = {
+  'stop-employees-pasting-data-into-chatgpt-with-microsoft-365': {
+    meta_title: 'How to Stop Employees Pasting Data into ChatGPT (M365)',
+    meta_description: 'Keep company data out of ChatGPT and other AI tools with Microsoft 365 you already own: Conditional Access, Defender for Cloud Apps and Purview DLP. Step by step.'
+  },
   'vibe-coding-mvp-development': {
     title: 'Vibe Coding to Production: What Breaks and How to Fix It',
     meta_title: 'Vibe Coding to Production: What Breaks, How to Fix',
