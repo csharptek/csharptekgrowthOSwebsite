@@ -99,6 +99,7 @@ const nextConfig = {
       { source: '/intelligent-apps-platform-services', destination: '/solutions/ai-product-engineering', permanent: true },
       { source: '/cloud-mass-data-migration-services', destination: '/azure-app-modernization-services', permanent: true },
       { source: '/cloud-migration-and-deployment-services', destination: '/azure-app-modernization-services', permanent: true },
+      { source: '/azure-app-moderniztion-services', destination: '/azure-app-modernization-services', permanent: true },
       { source: '/azure-app-migration-services', destination: '/azure-app-modernization-services', permanent: true },
       { source: '/azure-modern-app-development-services', destination: '/azure-app-modernization-services', permanent: true },
       { source: '/virtualization-and-server-consolidation-services', destination: '/azure-app-modernization-services', permanent: true },
