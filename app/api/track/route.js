@@ -34,7 +34,9 @@ export async function POST(request) {
       method: 'POST', headers, cache: 'no-store', signal: AbortSignal.timeout(5000),
       body: JSON.stringify({
         r, path: clean(body?.path, 300) || '/', referrer: clean(body?.referrer, 300), ua, ip,
-        ev: body?.ev === 'engaged' ? 'engaged' : 'view',
+        ev: body?.ev === 'engaged' || body?.ev === 'read' ? body.ev : 'view',
+        secs: Math.max(0, Math.min(3600, Math.round(Number(body?.secs) || 0))),
+        scroll: Math.max(0, Math.min(100, Math.round(Number(body?.scroll) || 0))),
         tz: clean(body?.tz, 64), lang: clean(body?.lang, 32),
         sw: Number(body?.sw) || 0, sh: Number(body?.sh) || 0, wd: body?.wd === true
       })
