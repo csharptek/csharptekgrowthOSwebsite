@@ -5,6 +5,18 @@ import { usePathname } from 'next/navigation';
 
 const REF_KEY = 'ct_r';
 const REF_DAYS = 90;
+const CONSENT_KEY = 'ct_analytics_consent';
+
+/** Tags this visitor's Clarity session with the email code, so the recording can be found from TekGrowth. Not when analytics were declined. */
+function tagClarity(code) {
+  try {
+    if (localStorage.getItem(CONSENT_KEY) === 'declined') return;
+    const w = window;
+    w.clarity = w.clarity || function () { (w.clarity.q = w.clarity.q || []).push(arguments); };
+    w.clarity('set', 'r', code);
+    w.clarity('identify', code);
+  } catch {}
+}
 
 /** First-party ?r=<code> from our outreach emails: kept 90 days on this browser, each page view reported to TekGrowth. */
 function trackRef(pathname) {
@@ -19,12 +31,14 @@ function trackRef(pathname) {
     const saved = JSON.parse(localStorage.getItem(REF_KEY) || 'null');
     if (!saved?.code) return;
     if (Date.now() - Number(saved.at || 0) > REF_DAYS * 86400000) { localStorage.removeItem(REF_KEY); return; }
-    const send = (ev) => {
+    tagClarity(saved.code);
+    const send = (ev, extra) => {
       let tz = '';
       try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch {}
       const payload = JSON.stringify({
         r: saved.code, path: pathname, referrer: document.referrer || '', ev,
-        tz, lang: navigator.language || '', sw: window.screen?.width || 0, sh: window.screen?.height || 0, wd: navigator.webdriver === true
+        tz, lang: navigator.language || '', sw: window.screen?.width || 0, sh: window.screen?.height || 0, wd: navigator.webdriver === true,
+        ...(extra || {})
       });
       if (navigator.sendBeacon) navigator.sendBeacon('/api/track', new Blob([payload], { type: 'application/json' }));
       else fetch('/api/track', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(() => {});
@@ -37,9 +51,41 @@ function trackRef(pathname) {
       send('engaged');
     };
     const timer = setTimeout(() => events.forEach((n) => window.addEventListener(n, onEngage, { capture: true, passive: true, once: true })), 800);
+    // Reading: seconds the page was visible and the deepest scroll, sent once when the visitor leaves the page.
+    let visibleMs = 0;
+    let since = document.visibilityState === 'visible' ? Date.now() : 0;
+    let maxScroll = 0;
+    let readSent = false;
+    const measure = () => {
+      const h = Math.max(document.documentElement.scrollHeight, document.body?.scrollHeight || 0);
+      const seen = window.scrollY + window.innerHeight;
+      const pct = h > 0 ? Math.min(100, Math.round((seen / h) * 100)) : 0;
+      if (pct > maxScroll) maxScroll = pct;
+    };
+    const sendRead = () => {
+      if (readSent) return;
+      if (since) { visibleMs += Date.now() - since; since = 0; }
+      measure();
+      const secs = Math.round(visibleMs / 1000);
+      if (secs < 3) return;
+      readSent = true;
+      send('read', { secs: Math.min(secs, 3600), scroll: maxScroll });
+    };
+    const onVis = () => {
+      if (document.visibilityState === 'hidden') sendRead();
+      else if (!readSent) since = Date.now();
+    };
+    measure();
+    window.addEventListener('scroll', measure, { passive: true });
+    document.addEventListener('visibilitychange', onVis);
+    window.addEventListener('pagehide', sendRead);
     return () => {
       clearTimeout(timer);
       events.forEach((n) => window.removeEventListener(n, onEngage, true));
+      sendRead();
+      window.removeEventListener('scroll', measure);
+      document.removeEventListener('visibilitychange', onVis);
+      window.removeEventListener('pagehide', sendRead);
     };
   } catch {}
 }
